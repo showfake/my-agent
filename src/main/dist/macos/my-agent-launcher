@@ -1,0 +1,49 @@
+#!/usr/bin/env sh
+set -eu
+
+CONTENTS_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+ORIGINAL_LAUNCHER="$CONTENTS_DIR/MacOS/My Agent.bin"
+APP_SUPPORT_DIR="${HOME}/Library/Application Support/My Agent"
+SETTINGS_FILE="$APP_SUPPORT_DIR/my-agent.properties"
+FX_CACHE_DIR="$APP_SUPPORT_DIR/openjfx-cache"
+JVM_OPTIONS_FILE="$CONTENTS_DIR/app/config/jvm-options.properties"
+
+mkdir -p "$APP_SUPPORT_DIR/plugins" "$APP_SUPPORT_DIR/resource/logs" "$APP_SUPPORT_DIR/storage" "$FX_CACHE_DIR"
+
+JVM_MEMORY_PROFILE=UNLIMITED
+if [ -f "$SETTINGS_FILE" ]; then
+    while IFS='=' read -r key value; do
+        value=${value%$(printf '\r')}
+        if [ "$key" = "jvmMemoryProfile" ]; then
+            JVM_MEMORY_PROFILE=$value
+        fi
+    done < "$SETTINGS_FILE"
+fi
+
+JVM_MEMORY_OPTS=
+if [ -f "$JVM_OPTIONS_FILE" ]; then
+    while IFS='=' read -r key value; do
+        value=${value%$(printf '\r')}
+        if [ "$key" = "profile.$JVM_MEMORY_PROFILE" ]; then
+            JVM_MEMORY_OPTS=$value
+        fi
+    done < "$JVM_OPTIONS_FILE"
+fi
+
+if [ ! -x "$ORIGINAL_LAUNCHER" ]; then
+    echo "Cannot find original launcher: $ORIGINAL_LAUNCHER" >&2
+    exit 1
+fi
+
+# The jpackage .cfg carries common JVM compaction flags. The wrapper only adds
+# user-selected profile ceilings because those must be read before JVM startup.
+LAUNCHER_OPTIONS="-Dmyagent.app.dir=\"$APP_SUPPORT_DIR\" -Djavafx.cachedir=\"$FX_CACHE_DIR\""
+if [ -n "$JVM_MEMORY_OPTS" ]; then
+    LAUNCHER_OPTIONS="$JVM_MEMORY_OPTS $LAUNCHER_OPTIONS"
+fi
+if [ -n "${JAVA_TOOL_OPTIONS:-}" ]; then
+    LAUNCHER_OPTIONS="$LAUNCHER_OPTIONS $JAVA_TOOL_OPTIONS"
+fi
+export JAVA_TOOL_OPTIONS="$LAUNCHER_OPTIONS"
+
+exec "$ORIGINAL_LAUNCHER" "$@"

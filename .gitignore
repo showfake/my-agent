@@ -1,0 +1,57 @@
+target/
+!**/src/main/**/target/
+!**/src/test/**/target/
+.kotlin
+
+### Maven Wrapper (kept local for this repository) ###
+.mvn/wrapper/
+
+### My Agent local files ###
+/my-agent.properties
+/resource/
+/storage/
+/plugins/*
+!/plugins/README.md
+/META-INF/
+
+### IntelliJ IDEA ###
+.idea/
+.idea/modules.xml
+.idea/jarRepositories.xml
+.idea/compiler.xml
+.idea/vcs.xml
+.idea/libraries/
+.idea/misc.xml
+*.iws
+*.iml
+*.ipr
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
+### Bundled emoji assets ###
+# The 3,731 Noto Color Emoji PNGs are collapsed into a single zip below.
+# Regenerate with: scripts/generate-emoji-assets.sh
+src/main/resources/com/myagent/myagent/emoji/noto/128/

@@ -1,0 +1,5 @@
+/* Localization marker for the macOS app bundle.
+   The presence of a zh-Hans.lproj directory (even with an empty strings file) tells
+   macOS that this .app is localized to Simplified Chinese, which is what makes the
+   native DirectoryChooser / NSOpenPanel render its chrome (sidebar labels, buttons)
+   in Chinese instead of falling back to English. */

@@ -1,0 +1,1350 @@
+.root {
+    /* 字体族由 MainController.applyTheme() 根据设置写入根节点内联样式。
+       这里不能再写死默认字体，否则设置页切换字体后所有继承控件仍会回到默认族。 */
+    /* 通过 Font.loadFont 加载的内置字体在 Windows 上采用灰阶抗锯齿更清晰，
+       LCD 亚像素渲染容易让字体边缘出现彩色镶边。 */
+    -fx-font-smoothing-type: gray;
+}
+
+.theme-light {
+    -app-bg: #ffffff;
+    -app-surface: #ffffff;
+    -app-surface-raised: #ffffff;
+    -app-popup-hover: #f0f2f5;
+    -app-sidebar: #ffffff;
+    -app-sidebar-hover: #f3f6fb;
+    -app-toolbar: #ffffff;
+    -app-field: #ffffff;
+    -app-border: #d6d9df;
+    -app-border-strong: #b7bdc8;
+    -app-text: #1f2328;
+    -app-muted: #66707d;
+    -app-muted-strong: #4e5661;
+    -app-accent: #3574f0;
+    -app-accent-hover: #2f65d7;
+    -app-accent-soft: #dbe8ff;
+    -app-brand-surface: #2b2d30;
+    -app-brand-border: #555a62;
+    -app-brand-glyph: #ffffff;
+    -app-brand-shadow: rgba(30, 35, 45, 0.16);
+    -app-workspace-hover: #eef0f3;
+    -app-workspace-selected: #e6e9ee;
+    -app-workspace-action-hover: #dfe3e9;
+    -app-selection-bg: #a8ccff;
+    -app-selection-text: #1f2328;
+    -app-primary-bg: #edf4ff;
+    -app-primary-hover: #e3eeff;
+    -app-primary-pressed: #d8e7ff;
+    -app-primary-border: #83b3f7;
+    -app-primary-text: #1f2328;
+    -app-button-bg: #ffffff;
+    -app-button-hover: #eceef2;
+    -app-button-pressed: #e6e9ef;
+    -app-button-selected-bg: #eaf2ff;
+    -app-button-selected-border: #8bb8ff;
+    -app-button-selected-text: #1f2328;
+    -app-button-disabled-bg: #f1f2f4;
+    -app-button-disabled-border: #dde1e7;
+    -app-disabled-text: #9299a3;
+    -app-focus-shadow: rgba(53, 116, 240, 0.18);
+    -app-green: #2f9e44;
+    -app-user: #eaf2ff;
+    -app-user-border: #c8dcfb;
+    -app-assistant: #ffffff;
+    -app-code-bg: #f3f4f6;
+    -app-code-border: #d9dde5;
+    -app-toast-bg: #2b2d30;
+    -app-toast-text: #ffffff;
+    -app-toast-border: #45484e;
+    -app-shadow: rgba(30, 35, 45, 0.10);
+    -app-window-bg: #ffffff;
+    -app-window-close: #ff5f57;
+    -app-window-close-border: #e0443e;
+    -fx-background-color: -app-bg;
+}
+
+.theme-dark {
+    -app-bg: #2b2d30;
+    -app-surface: #313335;
+    -app-surface-raised: #3c3f41;
+    -app-popup-hover: #4a4f55;
+    -app-sidebar: #2b2d30;
+    -app-sidebar-hover: #34373c;
+    -app-toolbar: #2b2d30;
+    -app-field: #313335;
+    -app-border: #4b4d52;
+    -app-border-strong: #5f6368;
+    -app-text: #e5e7eb;
+    -app-muted: #aeb4bd;
+    -app-muted-strong: #c9cdd3;
+    -app-accent: #548af7;
+    -app-accent-hover: #6b9bff;
+    -app-accent-soft: #314a73;
+    -app-brand-surface: #202225;
+    -app-brand-border: #4b4f56;
+    -app-brand-glyph: #ffffff;
+    -app-brand-shadow: rgba(0, 0, 0, 0.28);
+    -app-workspace-hover: #373a40;
+    -app-workspace-selected: #41454b;
+    -app-workspace-action-hover: #4b5058;
+    -app-selection-bg: #3f6fa8;
+    -app-selection-text: #ffffff;
+    -app-primary-bg: #314a73;
+    -app-primary-hover: #385685;
+    -app-primary-pressed: #293f63;
+    -app-primary-border: #5d8fd3;
+    -app-primary-text: #dce7ff;
+    -app-button-bg: #313335;
+    -app-button-hover: #393c41;
+    -app-button-pressed: #41454b;
+    -app-button-selected-bg: #34527f;
+    -app-button-selected-border: #5d8fd3;
+    -app-button-selected-text: #dce7ff;
+    -app-button-disabled-bg: #2f3134;
+    -app-button-disabled-border: #45484d;
+    -app-disabled-text: #8d939c;
+    -app-focus-shadow: rgba(84, 138, 247, 0.22);
+    -app-green: #4dbb5f;
+    -app-user: #314a73;
+    -app-user-border: #41628f;
+    -app-assistant: #313335;
+    -app-code-bg: #303236;
+    -app-code-border: #545861;
+    -app-toast-bg: #f4f4f5;
+    -app-toast-text: #1f2328;
+    -app-toast-border: #d8dbe0;
+    -app-shadow: rgba(0, 0, 0, 0.28);
+    -app-shadow: rgba(0, 0, 0, 0.28);
+    -app-window-bg: #2b2d30;
+    -app-window-close: #ff5f57;
+    -app-window-close-border: #e0443e;
+    -fx-background-color: -app-bg;
+}
+
+.app-window {
+    -fx-background-color: -app-bg;
+}
+
+.app-header-bar {
+    /* 标题栏必须使用窗口主题色完整覆盖 EXTENDED 客户区，避免透明背景露出平台边缘亮线。 */
+    -fx-background-color: -app-bg;
+    -fx-background-insets: 0;
+    /* 不叠加 JavaFX 边框或阴影，窗口轮廓继续由平台负责。 */
+    -fx-effect: null;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+.app-header-title {
+    -fx-text-fill: -app-text;
+    -fx-font-size: 0.857em;
+    -fx-font-weight: 700;
+}
+
+.sidebar {
+    -fx-background-color: -app-sidebar;
+    -fx-padding: 10 8 8 8;
+    -fx-spacing: 6;
+    -fx-min-width: 168px;
+    -fx-pref-width: 240px;
+    -fx-max-width: 240px;
+}
+
+.brand-row {
+    -fx-padding: 4 6 9 6;
+}
+
+.brand-mark {
+    -fx-min-width: 32px;
+    -fx-min-height: 32px;
+    -fx-pref-width: 32px;
+    -fx-pref-height: 32px;
+    -fx-alignment: center;
+    -fx-background-color: -app-brand-surface;
+    -fx-background-radius: 9px;
+    -fx-border-color: -app-brand-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 9px;
+    -fx-effect: dropshadow(gaussian, -app-brand-shadow, 5, 0.16, 0, 1);
+}
+
+.brand-energy-bar {
+    -fx-fill: -app-accent;
+}
+
+.brand-glyph {
+    -fx-stroke: -app-brand-glyph;
+}
+
+.brand-title {
+    -fx-text-fill: -app-text;
+    -fx-font-size: 1em;
+    -fx-font-weight: 700;
+}
+
+.brand-subtitle {
+    -fx-text-fill: -app-muted;
+    -fx-font-size: 0.846em;
+}
+
+.nav-button,
+.button {
+    -fx-background-radius: 5px;
+    -fx-background-insets: 0;
+    -fx-border-radius: 5px;
+    -fx-cursor: hand;
+}
+
+.nav-button {
+    -fx-max-width: infinity;
+    -fx-min-height: 36px;
+    -fx-pref-height: 36px;
+    -fx-max-height: 36px;
+    -fx-alignment: center-left;
+    -fx-padding: 4 8;
+    -fx-graphic-text-gap: 9px;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 1;
+    -fx-text-fill: -app-muted-strong;
+    -fx-font-weight: 500;
+}
+
+/* 大字号下 JavaFX 的 Text 基线会比图标视觉中心略低，向上补偿 1px 保持同一中线。 */
+.nav-button .text {
+    -fx-translate-y: -1px;
+}
+
+.nav-button:hover {
+    -fx-background-color: -app-button-hover;
+    -fx-border-color: transparent;
+    -fx-text-fill: -app-text;
+}
+
+.nav-button.selected {
+    -fx-background-color: -app-button-selected-bg;
+    -fx-border-color: -app-button-selected-border;
+    -fx-text-fill: -app-button-selected-text;
+    -fx-font-weight: 500;
+}
+
+/* 侧边栏导航图标随文字同步变色（基础色由 .app-icon 提供）。 */
+.nav-button:hover .app-icon {
+    -fx-stroke: -app-text;
+}
+
+.nav-button.selected .app-icon {
+    -fx-stroke: -app-button-selected-text;
+}
+
+.page {
+    -fx-background-color: -app-bg;
+    -fx-padding: 0;
+}
+
+.layout-divider {
+    -fx-background-color: -app-border;
+}
+
+.page-header {
+    /* IDEA 工具窗口的页头保持紧凑；下方独立 1px 分隔条使总高度为 41px。 */
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-max-height: 40px;
+    -fx-padding: 0 12;
+    -fx-background-color: -app-toolbar;
+}
+
+.page-header .label {
+    -fx-text-fill: -app-text;
+    -fx-font-size: 1.071em;
+    -fx-font-weight: 700;
+}
+
+.page-header .toolbar-button {
+    -fx-min-height: 32px;
+    -fx-pref-height: 32px;
+    -fx-max-height: 32px;
+    -fx-padding: 3px 8px;
+    -fx-graphic-text-gap: 7px;
+    -fx-font-size: 0.929em;
+}
+
+.messages-scroll {
+    -fx-background: -app-bg;
+    -fx-background-color: -app-bg;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.message-list {
+    -fx-background: -app-bg;
+    -fx-background-color: -app-bg;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    /* 消息列表特意开启焦点遍历（跨气泡选中），但默认 focus 描边会向四周扩散，
+       覆盖相邻的 1px 分隔线（composer 顶边 / sidebar 右边）。此处透明化焦点环，
+       选区高亮由 SelectableTextFlow 自行处理，无需 ListView 自身的焦点指示。 */
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.message-list .virtual-flow,
+.message-list .list-cell,
+.message-list-cell,
+.message-list .list-cell:filled:selected,
+.message-list .list-cell:filled:selected:focused {
+    -fx-background-color: -app-bg;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+/* Modena 的 ListView focused 规则带负 background-insets，会让焦点背景越过控件边界，
+   覆盖左侧和顶部相邻的 1px LayoutDivider。窗口失焦后 :focused 解除，线条才重新出现。
+   显式把焦点态收回控件自身范围，文本选择仍由自定义选区高亮负责。 */
+.message-list:focused {
+    -fx-background: -app-bg;
+    -fx-background-color: -app-bg;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-insets: 0;
+    -fx-effect: null;
+}
+
+.message-list .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 12px;
+    -fx-min-width: 12px;
+    -fx-max-width: 12px;
+    -fx-opacity: 1;
+}
+
+.message-list .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+.message-list .scroll-bar:vertical .thumb {
+    -fx-background-color: -app-border-strong;
+    -fx-background-radius: 6px;
+    -fx-background-insets: 1px 3px;
+    -fx-opacity: 1;
+}
+
+.message-list .scroll-bar:horizontal {
+    -fx-opacity: 0;
+    -fx-max-height: 0;
+    -fx-pref-height: 0;
+    -fx-padding: 0;
+}
+
+/* 统一滚动条隐藏两端的 increment / decrement 箭头，但保留按钮节点的
+ * 原生布局尺寸，避免改变 thumb 的可见范围或滚动条整体宽度。工作区
+ * 若需要完全不占空间，继续由 .workspace-scroll 的局部规则覆盖。 */
+.scroll-bar:vertical .increment-button,
+.scroll-bar:vertical .decrement-button,
+.scroll-bar:horizontal .increment-button,
+.scroll-bar:horizontal .decrement-button {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.scroll-bar > .increment-button > .arrow,
+.scroll-bar > .decrement-button > .arrow {
+    -fx-shape: "";
+    -fx-opacity: 0;
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+/* JavaFX 在不同皮肤版本中可能使用带方向名称的箭头节点；统一覆盖两种
+ * 节点命名，所有滚动容器都不显示按钮三角形。 */
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: "";
+    -fx-opacity: 0;
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .increment-button > .arrow,
+.scroll-bar .decrement-button > .arrow {
+    -fx-shape: "";
+    -fx-opacity: 0;
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.message-row {
+    -fx-max-width: infinity;
+    /* 两侧留白让消息通道随窗口拉伸，同时使文本远离侧边栏/滚动条边缘。
+       与 message-lane 解除上方 max-width 上限配合使用。 */
+    -fx-padding: 0 32;
+}
+
+.message-lane {
+    /* 跟随行宽，使气泡随窗口拉伸，符合设置页 "max-width: Infinity + 侧边距" 的约定。
+       该上限原本写在 Java 消息单元中，出于相同原因被移除；
+       两侧留白来自 .message-row 的 padding（0 32）。
+       注意：JavaFX CSS 只接受小写关键字 "infinity" —— "Infinity"（大写 I）是无效值，会被忽略，
+       从而让通道静默收缩而非正常拉伸。 */
+    -fx-max-width: infinity;
+}
+
+.message-bubble {
+    -fx-padding: 13 0 16 0;
+    -fx-spacing: 7;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-max-width: infinity;
+}
+
+/* 聊天气泡样式不需要分隔线；保留 first 规则以兼容旧样式 */
+.message-row.first .message-bubble {
+    -fx-border-width: 0;
+}
+
+.message-bubble.user {
+    -fx-alignment: top-left;
+    -fx-max-width: 620px;
+    -fx-background-color: -app-user;
+    -fx-background-radius: 7px;
+    -fx-padding: 9px 13px;
+    -fx-border-color: -app-user-border;
+    -fx-border-radius: 7px;
+    -fx-border-width: 1;
+    -fx-spacing: 3;
+}
+
+.message-bubble.user .message-author {
+    /* 用户消息隐藏作者标签 */
+    -fx-opacity: 0;
+    -fx-max-height: 0;
+    -fx-padding: 0;
+    -fx-margin: 0;
+}
+
+.message-bubble.user .markdown-body {
+    -fx-spacing: 2;
+}
+
+.message-bubble.user .markdown-text {
+    -fx-fill: -app-text;
+}
+
+.message-bubble.user .markdown-paragraph {
+    -fx-padding: 1 0;
+}
+
+.message-bubble.assistant {
+    -fx-alignment: top-left;
+    -fx-padding: 15px 0 18px 0;
+}
+
+.message-author {
+    -fx-text-fill: -app-muted-strong;
+    -fx-font-size: 0.786em;
+    -fx-font-weight: 700;
+}
+
+.message-thinking {
+    -fx-spacing: 6;
+    -fx-padding: 3 0 2 0;
+}
+
+/* OllamaFX 风格的生成中反馈：光标贴在增量 Markdown 尾部，
+   用主题 accent 表示“仍在接收”，不改变正文排版或用户选区。 */
+.streaming-cursor {
+    -fx-text-fill: -app-accent;
+    -fx-font-size: 1em;
+    -fx-font-weight: 700;
+    -fx-padding: 0 0 1px 1px;
+}
+
+.thinking-label {
+    -fx-text-fill: -app-muted;
+    -fx-font-size: 0.857em;
+    -fx-font-weight: 600;
+}
+
+.thinking-dots {
+    -fx-padding: 1 0 0 0;
+}
+
+.thinking-dot {
+    -fx-min-width: 4px;
+    -fx-pref-width: 4px;
+    -fx-max-width: 4px;
+    -fx-min-height: 4px;
+    -fx-pref-height: 4px;
+    -fx-max-height: 4px;
+    -fx-background-color: -app-accent;
+    -fx-background-radius: 5px;
+}
+
+.settings-assistant-card {
+    -fx-padding: 10 0 0 0;
+    -fx-spacing: 9;
+    -fx-border-color: -app-border transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.settings-assistant-title {
+    -fx-text-fill: -app-text;
+    -fx-font-size: 0.857em;
+    -fx-font-weight: 800;
+}
+
+.settings-assistant-prompt,
+.settings-assistant-change-values {
+    -fx-text-fill: -app-text;
+}
+
+.settings-assistant-options {
+    -fx-hgap: 7;
+    -fx-vgap: 7;
+}
+
+.settings-assistant-custom-row {
+    -fx-min-height: 32px;
+}
+
+.settings-assistant-changes {
+    -fx-padding: 8 9;
+    -fx-background-color: -app-field;
+    -fx-background-radius: 6px;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1;
+}
+
+.settings-assistant-setting-label {
+    -fx-min-width: 116px;
+    -fx-text-fill: -app-muted-strong;
+    -fx-font-weight: 700;
+}
+
+.settings-assistant-actions {
+    -fx-min-height: 30px;
+}
+
+.markdown-body {
+    -fx-spacing: 6;
+}
+
+.markdown-line {
+    -fx-cursor: text;
+}
+
+.markdown-line .selectable-text-content {
+    /* 选区背景取自 TextFlow 的行框；过大的额外行距会让单行文字看起来
+       像是靠在高亮区域底部，同时也会把列表圆点的光学中心拉开。 */
+    -fx-line-spacing: 2px;
+}
+
+.markdown-text {
+    -fx-fill: -app-text;
+}
+
+.markdown-paragraph {
+    -fx-padding: 2 0;
+}
+
+.markdown-selection {
+    -fx-fill: -app-accent-soft;
+    -fx-stroke: transparent;
+}
+
+.markdown-bold {
+    -fx-font-weight: 800;
+}
+
+.markdown-italic {
+    -fx-font-style: italic;
+}
+
+.markdown-heading-1 {
+    -fx-padding: 8 0 4 0;
+}
+
+.markdown-heading-2 {
+    -fx-padding: 7 0 3 0;
+}
+
+.markdown-heading-3 {
+    -fx-padding: 6 0 3 0;
+}
+
+.markdown-heading-4,
+.markdown-heading-5,
+.markdown-heading-6 {
+    -fx-padding: 4 0 2 0;
+}
+
+.markdown-heading-1 .text {
+    -fx-font-size: 1.143em;
+    -fx-font-weight: 800;
+}
+
+.markdown-heading-2 .text {
+    -fx-font-size: 1.071em;
+    -fx-font-weight: 800;
+}
+
+.markdown-heading-3 .text {
+    -fx-font-size: 1em;
+    -fx-font-weight: 800;
+}
+
+.markdown-heading-4 .text,
+.markdown-heading-5 .text,
+.markdown-heading-6 .text {
+    -fx-font-size: 0.929em;
+    -fx-font-weight: 800;
+}
+
+.markdown-list-item {
+    -fx-padding: 2 0 3 0;
+    -fx-spacing: 7px;
+}
+
+.markdown-list-marker {
+    -fx-fill: -app-muted;
+}
+
+.markdown-list-bullet {
+    /* 用 6px 矢量圆点而非字体字形渲染，保证圆点大小始终一致，
+       且不受字体度量或像素微调影响。 */
+    -fx-fill: -app-muted;
+}
+
+.markdown-list-content {
+    -fx-spacing: 4px;
+}
+
+/* 普通段落用上下 padding 拉开块间距；列表行本身已经提供垂直 padding。
+   若在列表内容里继续保留段落顶部 2px，正文会整体下移，而序号仍从行顶开始，
+   即使两边都使用 Text 字形也会看起来不在同一基线上。 */
+.markdown-list-content .markdown-paragraph {
+    -fx-padding: 0;
+}
+
+.markdown-horizontal-rule {
+    -fx-padding: 7 0;
+}
+
+.markdown-horizontal-rule-line {
+    -fx-min-height: 1px;
+    -fx-pref-height: 1px;
+    -fx-max-height: 1px;
+    -fx-background-color: -app-border;
+}
+
+.markdown-code-inline {
+    -fx-fill: -app-text;
+    -fx-font-family: "JetBrains Mono", "Noto Sans SC";
+}
+
+.markdown-link {
+    -fx-fill: -app-accent;
+    -fx-underline: true;
+    -fx-cursor: hand;
+}
+
+.markdown-block-quote {
+    -fx-spacing: 3px;
+    -fx-padding: 2 0 2 9;
+    -fx-border-color: transparent transparent transparent -app-border-strong;
+    -fx-border-width: 0 0 0 2;
+}
+
+.markdown-table {
+    -fx-background-color: -app-border;
+    -fx-background-radius: 6px;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1;
+    -fx-hgap: 1px;
+    -fx-vgap: 1px;
+    -fx-padding: 1px;
+}
+
+.markdown-table-cell {
+    -fx-padding: 6 8;
+    -fx-background-color: -app-surface;
+    -fx-min-height: 30px;
+}
+
+.markdown-table-cell-selected {
+    -fx-background-color: -app-accent-soft;
+}
+
+.markdown-table-header-cell {
+    -fx-background-color: -app-code-bg;
+}
+
+.markdown-table-header-cell.markdown-table-cell-selected {
+    -fx-background-color: -app-accent-soft;
+}
+
+.markdown-table-header-cell .text {
+    -fx-font-weight: 800;
+}
+
+.markdown-table-cell-content {
+    -fx-cursor: text;
+}
+
+.markdown-table-cell-content .selectable-text-content {
+    -fx-line-spacing: 2px;
+}
+
+.markdown-table-cell-content .text {
+    -fx-fill: -app-text;
+}
+
+.markdown-table-cell-content .markdown-link {
+    -fx-fill: -app-accent;
+}
+
+.markdown-code-block {
+    -fx-background-color: -app-code-bg;
+    -fx-background-radius: 6px;
+    -fx-border-color: -app-code-border;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1;
+}
+
+.markdown-code-content {
+    -fx-spacing: 0;
+    -fx-fill-width: true;
+}
+
+.markdown-code-language {
+    -fx-padding: 7 34 5 9;
+    -fx-text-fill: -app-muted;
+    -fx-font-family: "JetBrains Mono", "Noto Sans SC";
+    -fx-font-size: 0.786em;
+    -fx-font-weight: 700;
+    -fx-border-color: transparent transparent -app-code-border transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-max-width: infinity;
+}
+
+.markdown-code-text {
+    -fx-padding: 9 34 9 9;
+    -fx-font-family: "JetBrains Mono", "Noto Sans SC";
+    -fx-cursor: text;
+}
+
+.markdown-code-text .text {
+    -fx-fill: -app-text;
+    -fx-font-family: "JetBrains Mono", "Noto Sans SC";
+}
+
+.markdown-emoji-fallback {
+    -fx-fill: -app-text;
+}
+
+.markdown-copy-button {
+    -fx-min-width: 24px;
+    -fx-pref-width: 24px;
+    -fx-max-width: 24px;
+    -fx-min-height: 24px;
+    -fx-pref-height: 24px;
+    -fx-max-height: 24px;
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: -app-muted;
+    -fx-font-size: 0.929em;
+    -fx-font-weight: 700;
+}
+
+/* 自绘 SVG 图标（Icons.AppIcon 内的 SVGPath）：Lucide 为 stroke 风格线性图标，
+   因此用 -fx-stroke 着色（而非 -fx-fill），基础色随主题 muted；
+   由各容器在 hover/selected 时切换到 -app-text 或 accent。 */
+.app-icon {
+    -fx-fill: transparent;
+    -fx-stroke: -app-muted;
+    -fx-stroke-width: 1.75;
+    -fx-stroke-linecap: round;
+    -fx-stroke-linejoin: round;
+}
+
+.markdown-copy-button:hover .app-icon {
+    -fx-stroke: -app-text;
+}
+
+.markdown-copy-button:hover {
+    -fx-background-color: -app-button-hover;
+    -fx-border-color: transparent;
+    -fx-text-fill: -app-text;
+}
+
+.markdown-spacer {
+    -fx-min-height: 5px;
+    -fx-pref-height: 5px;
+    -fx-max-height: 5px;
+}
+
+.composer {
+    /* 紧凑工具窗口留白；输入区仍随窗口伸展，但不再形成大块空白。 */
+    -fx-padding: 8 24 12 24;
+    -fx-background-color: -app-toolbar;
+    -fx-border-color: -app-border transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-alignment: center;
+}
+
+.composer-surface {
+    /* 输入区随窗口拉伸；两侧留白由 .composer 的 padding 提供，而非硬性 max-width 上限。 */
+    -fx-max-width: infinity;
+    -fx-background-color: -app-field;
+    -fx-background-radius: 6px;
+    -fx-border-color: -app-border-strong;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1;
+}
+
+.composer-actions {
+    -fx-min-height: 38px;
+    -fx-padding: 0 6px 6px 8px;
+}
+
+.status-label {
+    -fx-text-fill: -app-muted;
+    -fx-font-size: 0.786em;
+}
+
+.toast {
+    -fx-padding: 8 13;
+    -fx-background-color: -app-toast-bg;
+    -fx-background-radius: 7px;
+    -fx-border-color: -app-toast-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 7px;
+    -fx-text-fill: -app-toast-text;
+    -fx-font-size: 0.857em;
+    -fx-font-weight: 600;
+    -fx-effect: dropshadow(gaussian, -app-shadow, 16, 0.16, 0, 4);
+}
+
+.workspace-dialog {
+    -fx-background-color: -app-surface;
+    -fx-padding: 0;
+}
+
+.workspace-dialog > .content {
+    -fx-padding: 16 18 10 18;
+}
+
+.workspace-dialog > .button-bar > .container {
+    -fx-padding: 6 18 16 18;
+}
+
+.workspace-dialog-form {
+    -fx-hgap: 10;
+    -fx-vgap: 8;
+}
+
+.workspace-dialog-label {
+    -fx-min-width: 46px;
+    -fx-text-fill: -app-muted-strong;
+    -fx-font-weight: 600;
+}
+
+.workspace-dialog .button {
+    -fx-min-width: 74px;
+    -fx-pref-height: 30px;
+    -fx-padding: 5 14;
+}
+
+
+.chat-input,
+.text-field,
+.password-field,
+.combo-box-base {
+    -fx-background-color: -app-field;
+    -fx-background-insets: 0;
+    -fx-text-fill: -app-text;
+    -fx-prompt-text-fill: -app-muted;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-highlight-fill: -app-selection-bg;
+    -fx-highlight-text-fill: -app-selection-text;
+}
+
+.chat-input {
+    -fx-control-inner-background: -app-field;
+    -fx-min-height: 58px;
+    -fx-pref-height: 62px;
+    -fx-max-height: 132px;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+    -fx-background-radius: 6px 6px 0 0;
+}
+
+.chat-input > .scroll-pane {
+    -fx-background-color: -app-field;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px 6px 0 0;
+    -fx-padding: 0;
+}
+
+.chat-input > .scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.chat-input .content {
+    -fx-background-color: -app-field;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px 6px 0 0;
+    -fx-padding: 8px 10px 3px 10px;
+}
+
+.text-field,
+.password-field,
+.combo-box-base {
+    -fx-min-height: 34px;
+    -fx-pref-height: 34px;
+}
+
+/* PasswordField 使用实心圆作为掩码，同正文等大时视觉重量明显偏高。
+   保留 em 缩放以响应用户字号设置，仅把 API Key 的掩码收紧到更接近 IDE 密码框的密度。 */
+.api-key-field {
+    -fx-font-size: 0.72em;
+}
+
+.text-field:focused,
+.password-field:focused,
+.combo-box-base:focused {
+    -fx-border-color: -app-accent;
+    /* 焦点光晕向下偏移，避免向上扩散覆盖 composer 顶部的 1px 分隔线；
+       半径保持 7 以维持原有聚焦视觉，仅把扩散方向压向输入框内侧/下方。 */
+    -fx-effect: dropshadow(gaussian, -app-focus-shadow, 7, 0, 0, 1.5);
+}
+
+.composer-surface:input-focused {
+    -fx-border-color: -app-accent;
+    -fx-effect: dropshadow(gaussian, -app-focus-shadow, 7, 0, 0, 1.5);
+}
+
+.composer-actions .button {
+    -fx-min-height: 32px;
+    -fx-pref-height: 32px;
+    -fx-max-height: 32px;
+    -fx-padding: 3px 9px;
+    -fx-graphic-text-gap: 6px;
+    -fx-font-size: 0.929em;
+}
+
+.composer-actions .button .text {
+    -fx-translate-y: -1px;
+}
+
+.composer-actions .button .app-icon {
+    -fx-stroke: -app-primary-text;
+}
+
+.composer-actions .stop-button .app-icon {
+    -fx-stroke: -app-text;
+}
+
+.stop-button {
+    -fx-background-color: -app-button-bg;
+    -fx-border-color: -app-border;
+    -fx-text-fill: -app-text;
+}
+
+.stop-button:hover {
+    -fx-background-color: -app-button-hover;
+    -fx-border-color: -app-border-strong;
+}
+
+.button {
+    -fx-background-color: -app-button-bg;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1;
+    -fx-text-fill: -app-text;
+    -fx-padding: 7 12;
+    -fx-font-weight: 600;
+}
+
+.button:hover {
+    -fx-background-color: -app-button-hover;
+    -fx-border-color: transparent;
+}
+
+.button:pressed {
+    -fx-background-color: -app-button-pressed;
+}
+
+.button.selected,
+.button.selected:hover {
+    -fx-background-color: -app-button-selected-bg;
+    -fx-border-color: -app-button-selected-border;
+    -fx-text-fill: -app-button-selected-text;
+}
+
+.button:disabled {
+    -fx-opacity: 1;
+    -fx-background-color: -app-button-disabled-bg;
+    -fx-border-color: -app-button-disabled-border;
+    -fx-text-fill: -app-disabled-text;
+}
+
+.nav-button.button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 4 8;
+    -fx-text-fill: -app-muted-strong;
+}
+
+.nav-button.button:hover {
+    -fx-background-color: -app-button-hover;
+    -fx-border-color: transparent;
+    -fx-text-fill: -app-text;
+}
+
+.nav-button.button.selected,
+.nav-button.button.selected:hover {
+    -fx-background-color: -app-button-selected-bg;
+    -fx-border-color: -app-button-selected-border;
+    -fx-text-fill: -app-button-selected-text;
+    -fx-font-weight: 500;
+}
+
+/* 保留为次要操作的语义标记；尺寸完全继承 `.button`，
+   让“取消”这类按钮和 `primary-button` 在同一行同高对齐。 */
+.toolbar-button {
+}
+
+.primary-button {
+    -fx-background-color: -app-primary-bg;
+    -fx-border-color: -app-primary-border;
+    -fx-text-fill: -app-primary-text;
+}
+
+.primary-button:hover {
+    -fx-background-color: -app-primary-hover;
+    -fx-border-color: -app-primary-hover;
+}
+
+.primary-button:pressed {
+    -fx-background-color: -app-primary-pressed;
+    -fx-border-color: -app-primary-pressed;
+}
+
+.primary-button:disabled {
+    -fx-opacity: 1;
+    -fx-background-color: -app-button-disabled-bg;
+    -fx-border-color: -app-button-disabled-border;
+    -fx-text-fill: -app-disabled-text;
+}
+
+.settings-form {
+    -fx-padding: 20 22;
+    -fx-spacing: 16;
+    /* 不限制宽度：表单跟随滚动面板的内容区，随窗口一同扩展。
+       左右外边距由下方 .settings-scroll 的 padding 提供（该 padding 设在
+       ScrollPane 自身上），因此滚动条仍然贴着页面边缘，而卡片向内缩进。 */
+    -fx-max-width: Infinity;
+}
+
+/* 保存是设置页工具栏动作，保持 IDEA 式固定控件高度；字号变化不应把边框一并撑大。 */
+.settings-form > .primary-button {
+    -fx-min-height: 34px;
+    -fx-pref-height: 34px;
+    -fx-max-height: 34px;
+    -fx-padding: 3px 12px;
+}
+
+.settings-scroll,
+.settings-scroll > .viewport {
+    -fx-background-color: -app-bg;
+    -fx-background: -app-bg;
+}
+
+/* 卡片的两侧留白。放在 ScrollPane（而非其父级
+ * VBox）上，这样 ScrollPane 仍铺满整个宽度，滚动条位于
+ * 页面边缘；只有被滚动的内容落在此边距之内。 */
+.settings-scroll {
+    -fx-border-color: transparent;
+    -fx-padding: 0 16;
+    /* ScrollPane 点击空白区域后会获得焦点；默认焦点光晕向外扩散，
+       会覆盖相邻的侧边栏和页头 1px 分隔线。设置页没有键盘焦点指示需求。 */
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+/* ScrollPane 使用与 ListView 相同的外扩焦点背景；设置正文获得焦点时必须覆盖
+   focused 伪类本身，而不仅是把 focus color 变量设为透明。 */
+.settings-scroll:focused {
+    -fx-background: -app-bg;
+    -fx-background-color: -app-bg;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-insets: 0;
+    -fx-effect: null;
+}
+
+.settings-card {
+    -fx-padding: 18 20 20 20;
+    -fx-background-color: -app-surface;
+    -fx-background-radius: 6px;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1;
+    /* 卡片跟随表单宽度（无上限），随窗口扩展，而滚动面板的侧边距使其不贴边。 */
+    -fx-max-width: Infinity;
+}
+
+.settings-section-title {
+    -fx-text-fill: -app-text;
+    -fx-font-size: 1em;
+    -fx-font-weight: 800;
+    -fx-padding: 0 0 2 0;
+}
+
+.setting-row {
+    -fx-min-height: 44px;
+}
+
+.setting-label {
+    -fx-min-width: 180px;
+    -fx-pref-width: 180px;
+    -fx-text-fill: -app-muted-strong;
+    -fx-font-weight: 600;
+}
+
+.slider-scale {
+    -fx-min-height: 76px;
+    -fx-alignment: center-left;
+}
+
+.memory-slider-control {
+    -fx-min-height: 72px;
+    -fx-pref-height: 72px;
+    -fx-max-height: 72px;
+    -fx-cursor: hand;
+}
+
+.memory-slider-track {
+    -fx-min-height: 3px;
+    -fx-pref-height: 3px;
+    -fx-max-height: 3px;
+    -fx-background-color: -app-border;
+    -fx-background-radius: 99px;
+}
+
+.memory-slider-thumb {
+    -fx-min-width: 18px;
+    -fx-pref-width: 18px;
+    -fx-max-width: 18px;
+    -fx-min-height: 18px;
+    -fx-pref-height: 18px;
+    -fx-max-height: 18px;
+    -fx-background-color: -app-surface-raised;
+    -fx-border-color: -app-accent;
+    -fx-border-width: 2;
+    -fx-border-radius: 99px;
+    -fx-background-radius: 99px;
+}
+
+.slider-tick-mark {
+    -fx-min-width: 1px;
+    -fx-pref-width: 1px;
+    -fx-max-width: 1px;
+    -fx-min-height: 8px;
+    -fx-pref-height: 8px;
+    -fx-max-height: 8px;
+    -fx-background-color: -app-border-strong;
+}
+
+.slider-tick-label {
+    -fx-text-fill: -app-muted;
+    -fx-font-size: 0.923em;
+}
+
+.slider .track {
+    -fx-background-color: -app-border;
+    -fx-background-radius: 99px;
+    -fx-pref-height: 3px;
+}
+
+.slider .thumb {
+    -fx-background-color: -app-surface-raised;
+    -fx-border-color: -app-accent;
+    -fx-border-width: 2;
+    -fx-border-radius: 99px;
+    -fx-background-radius: 99px;
+}
+
+.slider .axis {
+    -fx-tick-label-fill: -app-muted;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: -app-text;
+    -fx-background-color: transparent;
+}
+
+/* ComboBox 的 button-cell 默认按文字 baseline 放置；字号切换后字形下沉明显。
+   仅修正闭合状态的当前值，弹出菜单仍使用下方独立的 list-cell 尺寸。 */
+.settings-select .list-cell {
+    -fx-alignment: center-left;
+    -fx-padding: 0;
+}
+
+.settings-select .list-cell .text {
+    -fx-translate-y: -1px;
+}
+
+/* SettingsSelect 现在直接复用标准 ComboBox（参考 AtlantaFX 的思路），
+   这里只保留与项目设计一致的少量微调；弹层样式见下方 .combo-box-popup。 */
+.settings-select {
+    -fx-padding: 0 10 0 10;
+    -fx-cursor: hand;
+}
+
+/* 下拉箭头沿用静音色，不引入额外装饰 */
+.combo-box .arrow {
+    -fx-background-color: -app-muted-strong;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 6px;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: -app-surface-raised;
+    -fx-border-color: -app-border-strong;
+    -fx-border-width: 1;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    /* 不透明背景 + 1px 实色边框，不叠加 dropshadow，保证 Windows 高 DPI 下文字清晰 */
+    /* 列表项之间留出间距，让圆角背景不互相粘连 */
+    -fx-padding: 4 2;
+}
+
+.combo-box-popup .list-cell {
+    -fx-text-fill: -app-text;
+    -fx-padding: 0 12;
+    -fx-alignment: center-left;
+    /* 背景默认透明，由 hover/selected 状态覆盖 */
+    -fx-background-color: transparent;
+    -fx-background-radius: 4px;
+}
+
+.combo-box-popup .list-cell:hover {
+    /* 内缩背景：左右留 4px 边距，上下紧贴，配合圆角模拟 AtlantaFX 的选项卡片 */
+    -fx-background-color: -app-popup-hover;
+    -fx-background-insets: 0 4;
+    -fx-background-radius: 4px;
+}
+
+.combo-box-popup .list-cell:selected {
+    /* 选中项：强调蓝底 + 白字，同样内缩 + 圆角 */
+    -fx-background-color: -app-accent;
+    -fx-background-insets: 0 4;
+    -fx-background-radius: 4px;
+    -fx-text-fill: white;
+}
+
+.combo-box-popup .list-cell:selected:hover {
+    -fx-background-color: -app-accent;
+    -fx-background-insets: 0 4;
+    -fx-background-radius: 4px;
+}
+
+.scroll-bar:vertical,
+.scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: -app-border-strong;
+    -fx-background-radius: 99px;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* 侧边栏的滚动面板只保留滚动行为（鼠标滚轮 / 触控 / 键盘），
+   不显示滚动条 —— 与 JetBrains 风格工具窗口保持一致的"隐形滚动"体验。
+   用 -fx-pref-width / -fx-pref-height 压到 0 即可让 track 与 thumb 都不占空间，
+   同时不会禁用 ScrollPane 自身的滚动逻辑。 */
+.workspace-scroll {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+.workspace-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.workspace-scroll .scroll-bar:vertical,
+.workspace-scroll .scroll-bar:horizontal {
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+    -fx-background-color: transparent;
+}
+
+.workspace-scroll .scroll-bar .thumb,
+.workspace-scroll .scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+.workspace-scroll .scroll-bar .increment-button,
+.workspace-scroll .scroll-bar .decrement-button {
+    /* 不仅清背景，还要把按钮本身压扁 —— 否则它内部的箭头三角形依然占空间并可见。 */
+    -fx-min-height: 0;
+    -fx-min-width: 0;
+    -fx-pref-height: 0;
+    -fx-pref-width: 0;
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+/* ScrollPane 把滚动条箭头做成按钮内部的 .arrow / .increment-arrow / .decrement-arrow 子节点。
+   光把按钮背景设透明不够 —— 还得把箭头形状（-fx-shape）置空、整体透明，才能彻底消失。 */
+.workspace-scroll .scroll-bar > .increment-button > .arrow,
+.workspace-scroll .scroll-bar > .decrement-button > .arrow,
+.workspace-scroll .scroll-bar .increment-arrow,
+.workspace-scroll .scroll-bar .decrement-arrow {
+    -fx-shape: "";
+    -fx-opacity: 0;
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+/* 工具提示位于独立的弹出场景中，若不显式设置会回退到平台字体。
+   这里保持相同的字体家族、抗锯齿方式与紧凑的 IDE 风格。 */
+.tooltip {
+    -fx-font-family: "Noto Sans SC";
+    -fx-font-smoothing-type: gray;
+    -fx-font-size: 12px;
+    -fx-text-fill: -app-text;
+    -fx-background-color: -app-surface-raised;
+    -fx-background-radius: 6px;
+    -fx-border-color: -app-border-strong;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1;
+    -fx-padding: 5 9;
+    -fx-effect: dropshadow(gaussian, -app-shadow, 10, 0, 0, 3);
+}
+
+.tooltip .text {
+    -fx-font-family: "Noto Sans SC";
+    -fx-font-smoothing-type: gray;
+}

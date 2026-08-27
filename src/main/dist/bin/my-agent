@@ -1,0 +1,84 @@
+#!/usr/bin/env sh
+set -eu
+
+APP_HOME=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+JAVA_CMD=${JAVA_HOME:+"$JAVA_HOME/bin/java"}
+JAVA_CMD=${JAVA_CMD:-java}
+APP_JAR=
+for candidate in "$APP_HOME"/my-agent-*.jar; do
+    APP_JAR=$candidate
+    break
+done
+
+if [ -z "$APP_JAR" ] || [ ! -f "$APP_JAR" ]; then
+    echo "Cannot find my-agent jar in $APP_HOME" >&2
+    exit 1
+fi
+
+JVM_OPTIONS_FILE="$APP_HOME/config/jvm-options.properties"
+JVM_MEMORY_PROFILE=UNLIMITED
+SETTINGS_FILE="$APP_HOME/my-agent.properties"
+if [ -f "$SETTINGS_FILE" ]; then
+    while IFS='=' read -r key value; do
+        if [ "$key" = "jvmMemoryProfile" ]; then
+            JVM_MEMORY_PROFILE=$value
+        fi
+    done < "$SETTINGS_FILE"
+fi
+
+JVM_MEMORY_OPTS=
+JVM_COMMON_OPTS=
+# Load shared JVM policy from the distribution config so package scripts and
+# command-line launchers cannot drift apart when memory profiles change.
+if [ -f "$JVM_OPTIONS_FILE" ]; then
+    while IFS='=' read -r key value; do
+        value=${value%$(printf '\r')}
+        if [ "$key" = "common" ]; then
+            JVM_COMMON_OPTS=$value
+        elif [ "$key" = "profile.$JVM_MEMORY_PROFILE" ]; then
+            JVM_MEMORY_OPTS=$value
+        fi
+    done < "$JVM_OPTIONS_FILE"
+fi
+
+# JavaFX warns when loaded from the unnamed module; keep only its platform jars
+# on the module path and leave the rest of the application on the classpath.
+FX_MODULE_PATH=
+for candidate in "$APP_HOME"/lib/javafx-*-*-*.jar; do
+    [ -f "$candidate" ] || continue
+    if [ -z "$FX_MODULE_PATH" ]; then
+        FX_MODULE_PATH=$candidate
+    else
+        FX_MODULE_PATH=$FX_MODULE_PATH:$candidate
+    fi
+done
+
+if [ -n "$FX_MODULE_PATH" ]; then
+    APP_CLASSPATH=$APP_JAR
+    for candidate in "$APP_HOME"/lib/*.jar; do
+        [ -f "$candidate" ] || continue
+        case "$(basename "$candidate")" in
+            javafx-*) continue ;;
+        esac
+        APP_CLASSPATH=$APP_CLASSPATH:$candidate
+    done
+
+    FX_CACHE_DIR=${MY_AGENT_JAVAFX_CACHE:-"$APP_HOME/.openjfx-cache"}
+    if mkdir -p "$FX_CACHE_DIR" 2>/dev/null; then
+        exec "$JAVA_CMD" $JVM_COMMON_OPTS $JVM_MEMORY_OPTS "-Djavafx.cachedir=$FX_CACHE_DIR" \
+            --module-path "$FX_MODULE_PATH" \
+            --add-modules javafx.base,javafx.controls,javafx.graphics \
+            --enable-native-access=javafx.graphics \
+            -classpath "$APP_CLASSPATH" \
+            com.myagent.myagent.Launcher "$@"
+    fi
+
+    exec "$JAVA_CMD" $JVM_COMMON_OPTS $JVM_MEMORY_OPTS \
+        --module-path "$FX_MODULE_PATH" \
+        --add-modules javafx.base,javafx.controls,javafx.graphics \
+        --enable-native-access=javafx.graphics \
+        -classpath "$APP_CLASSPATH" \
+        com.myagent.myagent.Launcher "$@"
+fi
+
+exec "$JAVA_CMD" $JVM_COMMON_OPTS $JVM_MEMORY_OPTS -jar "$APP_JAR" "$@"

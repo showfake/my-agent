@@ -1,0 +1,461 @@
+.sidebar-row {
+    -fx-min-height: 36px;
+    -fx-pref-height: 36px;
+    -fx-max-height: 36px;
+}
+
+.sidebar-sub-row {
+    -fx-min-height: 30px;
+    -fx-pref-height: 30px;
+    -fx-max-height: 30px;
+}
+
+.workspace-tree {
+    -fx-spacing: 0;
+    -fx-min-height: 0;
+}
+
+.workspace-nav-row {
+    -fx-min-height: 36px;
+    -fx-pref-height: 36px;
+    -fx-max-height: 36px;
+    -fx-padding: 5 5 5 8;
+    -fx-background-color: transparent;
+    -fx-background-radius: 6px;
+    -fx-border-color: transparent;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+}
+
+.workspace-nav-row:hover {
+    -fx-background-color: -app-workspace-hover;
+    -fx-border-color: transparent;
+}
+
+.workspace-title {
+    -fx-text-fill: -app-muted;
+    -fx-font-size: 0.923em;
+    -fx-font-weight: 600;
+}
+
+.workspace-nav-row:hover .workspace-title {
+    -fx-text-fill: -app-text;
+}
+
+.workspace-nav-chevron .app-icon {
+    -fx-stroke: -app-muted-strong;
+}
+
+.workspace-nav-row:hover .workspace-nav-chevron .app-icon,
+.workspace-nav-row:hover .workspace-action-icon .app-icon {
+    -fx-stroke: -app-text;
+}
+
+.workspace-scroll {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.workspace-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.workspace-scroll .scroll-bar:horizontal {
+    -fx-opacity: 0;
+    -fx-max-height: 0;
+    -fx-pref-height: 0;
+    -fx-padding: 0;
+}
+
+.workspace-directory-list {
+    -fx-spacing: 0;
+    -fx-padding: 0;
+}
+
+.workspace-navigation-list {
+    -fx-spacing: 0;
+    -fx-padding: 0 0 4 0;
+}
+
+/* 目录行与 workspace-nav-row、nav-button 保持同一高度，
+   避免侧边栏里同级可点击行出现高低不齐。 */
+.workspace-directory-row {
+    -fx-min-height: 36px;
+    -fx-pref-height: 36px;
+    -fx-max-height: 36px;
+    -fx-padding: 5 5 5 8;
+    -fx-background-color: transparent;
+    -fx-background-radius: 6px;
+    -fx-border-color: transparent;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+}
+
+.workspace-directory-row:hover {
+    -fx-background-color: -app-workspace-hover;
+    -fx-border-color: transparent;
+}
+
+.workspace-directory-row.selected {
+    -fx-background-color: -app-workspace-selected;
+    -fx-border-color: transparent;
+}
+
+.workspace-directory-name {
+    -fx-text-fill: -app-muted-strong;
+    -fx-font-size: 0.923em;
+    -fx-font-weight: 500;
+}
+
+.workspace-row-icon .app-icon,
+.workspace-project-icon .app-icon,
+.workspace-nav-chevron .app-icon,
+.workspace-action-icon .app-icon,
+.workspace-pin-icon .app-icon,
+.workspace-menu-icon .app-icon {
+    -fx-stroke: -app-muted-strong;
+}
+
+.workspace-directory-row.selected .workspace-directory-name,
+.workspace-directory-row:hover .workspace-directory-name {
+    -fx-text-fill: -app-text;
+}
+
+.workspace-directory-row.selected .workspace-directory-name {
+    -fx-text-fill: -app-text;
+    -fx-font-weight: 600;
+}
+
+.workspace-directory-row:hover .workspace-row-icon .app-icon,
+.workspace-directory-row:hover .workspace-project-icon .app-icon,
+.workspace-directory-row:hover .workspace-pin-icon .app-icon,
+.workspace-icon-button.button:hover .workspace-action-icon .app-icon,
+.workspace-menu-button.button:hover .workspace-action-icon .app-icon,
+.workspace-quick-button.button:hover .workspace-action-icon .app-icon {
+    -fx-stroke: -app-text;
+}
+
+.workspace-directory-row.selected .workspace-project-icon .app-icon {
+    -fx-stroke: -app-text;
+}
+
+.workspace-icon-button.button,
+.workspace-menu-button.button,
+.workspace-quick-button.button {
+    -fx-min-width: 20px;
+    -fx-pref-width: 20px;
+    -fx-max-width: 20px;
+    -fx-min-height: 20px;
+    -fx-pref-height: 20px;
+    -fx-max-height: 20px;
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+    -fx-background-radius: 5px;
+    -fx-border-color: transparent;
+    -fx-border-radius: 5px;
+}
+
+.workspace-icon-button.button:hover,
+.workspace-menu-button.button:hover,
+.workspace-quick-button.button:hover {
+    -fx-background-color: -app-workspace-action-hover;
+    -fx-border-color: -app-border;
+}
+
+.workspace-directory-row .workspace-menu-button.button,
+.workspace-directory-row .workspace-quick-button.button {
+    -fx-opacity: 0;
+}
+
+.workspace-directory-row:hover .workspace-menu-button.button,
+.workspace-directory-row:hover .workspace-quick-button.button,
+.workspace-directory-row.selected .workspace-menu-button.button,
+.workspace-directory-row.selected .workspace-quick-button.button {
+    -fx-opacity: 1;
+}
+
+.workspace-directory-row .workspace-quick-button.button:disabled {
+    -fx-opacity: 0;
+}
+
+.workspace-conversation-row {
+    -fx-min-height: 30px;
+    -fx-pref-height: 30px;
+    -fx-max-height: 30px;
+    -fx-padding: 0 3 0 18;
+    -fx-background-color: transparent;
+    -fx-background-radius: 6px;
+    -fx-border-color: transparent;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1;
+}
+
+.workspace-conversation-row:hover {
+    -fx-background-color: -app-workspace-hover;
+    -fx-border-color: transparent;
+}
+
+.workspace-conversation-row.selected {
+    -fx-background-color: -app-workspace-selected;
+    -fx-border-color: transparent;
+}
+
+.workspace-conversation-title.button {
+    -fx-max-width: infinity;
+    -fx-alignment: center-left;
+    -fx-padding: 4 4 4 8;
+    -fx-background-color: transparent;
+    -fx-background-radius: 6px;
+    -fx-border-color: transparent;
+    -fx-border-radius: 6px;
+    -fx-text-fill: -app-muted-strong;
+    -fx-font-size: 0.923em;
+    -fx-font-weight: 500;
+}
+
+.workspace-conversation-title.button:hover {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: -app-text;
+}
+
+.workspace-conversation-title.button.selected,
+.workspace-conversation-title.button.selected:hover {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: -app-text;
+    /* 选中态用背景与文字颜色表达，不改变会话标题的字重。 */
+    -fx-font-weight: 500;
+}
+
+/* Recent 使用行背景表达选中，不让会话标题因通用 button.selected 规则变粗。 */
+.recent-conversation-row.selected .workspace-conversation-title.button,
+.recent-conversation-row.selected .workspace-conversation-title.button:hover {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: -app-text;
+    -fx-font-weight: 500;
+}
+
+.workspace-conversation-menu-button.button {
+    -fx-min-width: 21px;
+    -fx-pref-width: 21px;
+    -fx-max-width: 21px;
+    -fx-min-height: 21px;
+    -fx-pref-height: 21px;
+    -fx-max-height: 21px;
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+    -fx-background-radius: 5px;
+    -fx-border-color: transparent;
+    -fx-border-radius: 5px;
+    -fx-opacity: 0;
+}
+
+.workspace-conversation-menu-button.button:hover {
+    -fx-background-color: -app-workspace-action-hover;
+    -fx-border-color: -app-border;
+}
+
+.workspace-conversation-row:hover .workspace-conversation-menu-button.button,
+.workspace-conversation-row.selected .workspace-conversation-menu-button.button {
+    -fx-opacity: 1;
+}
+
+.workspace-conversation-row:hover .workspace-action-icon .app-icon,
+.workspace-conversation-menu-button.button:hover .workspace-action-icon .app-icon {
+    -fx-stroke: -app-text;
+}
+
+.workspace-conversation-pager {
+    -fx-padding: 2 6 2 32;
+    -fx-alignment: center-left;
+}
+
+.workspace-expand-button.button {
+    -fx-alignment: center-left;
+    -fx-padding: 3 7 4 7;
+    -fx-background-color: transparent;
+    -fx-background-radius: 4px;
+    -fx-border-color: transparent;
+    -fx-text-fill: -app-accent;
+    -fx-font-size: 0.923em;
+    -fx-font-weight: 700;
+}
+
+.workspace-expand-button.button:hover {
+    -fx-background-color: -app-button-hover;
+    -fx-border-color: transparent;
+    -fx-text-fill: -app-accent-hover;
+}
+
+.workspace-empty {
+    -fx-padding: 5 8 7 8;
+    -fx-text-fill: -app-muted;
+    -fx-font-size: 0.923em;
+}
+
+.workspace-conversation-empty {
+    -fx-padding: 4 8 5 32;
+}
+
+/* 项目仍作为此紧凑“最近”分组之上的主要、可滚动工具窗口。 */
+.recent-chats {
+    -fx-spacing: 0;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+.recent-header .workspace-menu-button.button,
+.recent-header .workspace-quick-button.button {
+    -fx-opacity: 0.72;
+}
+
+.recent-header {
+    -fx-min-height: 36px;
+    -fx-pref-height: 36px;
+    -fx-max-height: 36px;
+}
+
+.recent-header:hover .workspace-menu-button.button,
+.recent-header:hover .workspace-quick-button.button {
+    -fx-opacity: 1;
+}
+
+.recent-list {
+    -fx-spacing: 0;
+}
+
+.recent-conversation-row {
+    -fx-min-height: 30px;
+    -fx-pref-height: 30px;
+    -fx-max-height: 30px;
+    -fx-padding: 0 3 0 8;
+}
+
+.recent-pin-icon {
+    -fx-min-width: 14px;
+    -fx-pref-width: 14px;
+    -fx-max-width: 14px;
+}
+
+.recent-pin-icon .app-icon {
+    -fx-stroke: -app-muted;
+}
+
+.recent-conversation-row:hover .recent-pin-icon .app-icon,
+.recent-conversation-row.selected .recent-pin-icon .app-icon {
+    -fx-stroke: -app-text;
+}
+
+.recent-empty {
+    -fx-padding: 4 8 6 24;
+}
+
+.context-menu {
+    -fx-padding: 4;
+    -fx-background-color: -app-surface-raised;
+    -fx-background-radius: 5px;
+    -fx-border-color: -app-border-strong;
+    -fx-border-radius: 5px;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, -app-shadow, 14, 0, 0, 4);
+    /* 弹层位于独立的场景中，需显式指定字体家族与抗锯齿方式。 */
+    -fx-font-family: "Noto Sans SC";
+    -fx-font-smoothing-type: gray;
+}
+
+.menu-item {
+    -fx-padding: 6 28 6 10;
+    -fx-background-radius: 3px;
+}
+
+.menu-item .label {
+    -fx-text-fill: -app-text;
+    -fx-font-size: 13px;
+    -fx-font-family: "Noto Sans SC";
+    -fx-font-smoothing-type: gray;
+}
+
+.menu-item:focused {
+    -fx-background-color: -app-accent;
+}
+
+.menu-item:focused .label {
+    -fx-text-fill: white;
+}
+
+.menu-item:focused .workspace-menu-icon .app-icon {
+    -fx-stroke: white;
+}
+
+.menu-item:disabled .label {
+    -fx-text-fill: -app-muted;
+    -fx-opacity: 0.65;
+}
+
+.menu-item:disabled .workspace-menu-icon .app-icon {
+    -fx-stroke: -app-muted;
+    -fx-opacity: 0.65;
+}
+
+.workspace-dialog {
+    -fx-background-color: -app-surface;
+    /* 对话框位于独立的弹出场景中；需显式强制使用内置 UI 字体。 */
+    -fx-font-family: "Noto Sans SC";
+    -fx-font-smoothing-type: gray;
+}
+
+.dialog-header-bar {
+    /* 使用与对话框主体相同的表面色，使扩展标题栏感觉像是内容的无缝延续，而非独立的色带。 */
+    -fx-background-color: -app-surface;
+    -fx-border-color: transparent;
+    -fx-padding: 8 14 8 14;
+    -fx-pref-height: 38px;
+    -fx-min-height: 38px;
+    -fx-max-height: 38px;
+}
+
+.dialog-header-title {
+    -fx-text-fill: -app-text;
+    -fx-font-size: 13px;
+    -fx-font-weight: 800;
+    -fx-font-family: "Noto Sans SC";
+    -fx-font-smoothing-type: gray;
+}
+
+.workspace-dialog-form {
+    -fx-padding: 22 24 14 24;
+    -fx-hgap: 14px;
+    -fx-vgap: 10px;
+    -fx-alignment: center-left;
+    -fx-background-color: -app-surface;
+}
+
+.workspace-dialog-form .label {
+    -fx-text-fill: -app-text;
+    -fx-font-size: 13px;
+}
+
+.workspace-dialog-form .text-field {
+    -fx-min-width: 300px;
+    -fx-pref-width: 360px;
+}
+
+.workspace-dialog-button-bar {
+    -fx-padding: 8 24 20 24;
+    -fx-spacing: 8;
+    -fx-alignment: center-right;
+    -fx-background-color: -app-surface;
+}
+
+.workspace-dialog-button {
+    -fx-min-width: 74px;
+    -fx-pref-height: 30px;
+    -fx-padding: 5 14;
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- 将应用声明为已本地化（中文优先）的 bundle，以便 macOS 用中文渲染
+         NSOpenPanel/DirectoryChooser 等原生系统对话框。缺少此项时，
+         未打包的 Java 进程会无视应用内 Locale 而回退到系统语言。 -->
+    <key>CFBundleDevelopmentRegion</key>
+    <string>zh_CN</string>
+    <key>CFBundleLocalizations</key>
+    <array>
+        <string>zh_CN</string>
+        <string>en</string>
+    </array>
+</dict>
+</plist>
